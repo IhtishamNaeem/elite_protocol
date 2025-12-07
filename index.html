@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Elite Believer Protocol - High Level</title>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Teko:wght@400;600;700&family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-tactical: #121212;
+            --panel-dark: #1e1e1e;
+            --text-gray: #b0b0b0;
+            --text-white: #ffffff;
+            --alert-yellow: #f1c40f; /* Tactical Yellow */
+            --stealth-green: #4b6b58; /* Camo Green */
+            --border-style: 2px solid var(--text-gray);
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: var(--bg-tactical);
+            color: var(--text-gray);
+            margin: 0;
+            padding: 30px;
+            /* Tactical Grid Background */
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            border: 4px solid var(--panel-dark);
+            background: #181818;
+            padding: 40px;
+            position: relative;
+        }
+
+        /* Tactical Corners */
+        .corner {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--alert-yellow);
+            z-index: 10;
+        }
+        .tl { top: -3px; left: -3px; border-right: none; border-bottom: none; }
+        .tr { top: -3px; right: -3px; border-left: none; border-bottom: none; }
+        .bl { bottom: -3px; left: -3px; border-right: none; border-top: none; }
+        .br { bottom: -3px; right: -3px; border-left: none; border-top: none; }
+
+        /* Header */
+        header {
+            border-bottom: 2px dashed var(--text-gray);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-left h1 {
+            font-family: 'Black Ops One', cursive;
+            font-size: 2.5em;
+            color: var(--text-white);
+            margin: 0;
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .sub-head {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.4em;
+            color: var(--alert-yellow);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        .header-right {
+            text-align: right;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.2em;
+            color: var(--text-gray);
+            border: 1px solid var(--text-gray);
+            padding: 5px 10px;
+        }
+
+        /* Mission Brief */
+        .mission-brief {
+            background: rgba(241, 196, 15, 0.05);
+            border-left: 5px solid var(--alert-yellow);
+            padding: 15px;
+            margin-bottom: 30px;
+            font-style: italic;
+            color: #ccc;
+        }
+
+        /* Tactical Grid */
+        .tactical-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .module {
+            background: var(--panel-dark);
+            padding: 20px;
+            border: 1px solid #333;
+            position: relative;
+        }
+
+        .module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--text-gray);
+        }
+
+        .mod-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .mod-icon {
+            background: #000;
+            color: var(--alert-yellow);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-family: 'Black Ops One', cursive;
+            margin-right: 15px;
+            border: 1px solid var(--text-gray);
+        }
+
+        .mod-title {
+            font-family: 'Teko', sans-serif;
+            font-size: 1.6em;
+            color: var(--text-white);
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .mod-content {
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            color: var(--alert-yellow);
+            font-weight: 700;
+        }
+
+        .protocol-list {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+            list-style-type: square;
+        }
+
+        .protocol-list li {
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 40px;
+            border-top: 2px solid var(--text-gray);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.1em;
+        }
+
+        .author-box span {
+            display: block;
+            line-height: 1.2;
+        }
+        .name { color: var(--text-white); font-size: 1.2em; font-weight: bold; }
+        .title { color: var(--alert-yellow); }
+
+        .socials a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 15px;
+            border: 1px solid #555;
+            padding: 2px 8px;
+            transition: all 0.3s;
+        }
+        .socials a:hover {
+            background: var(--alert-yellow);
+            color: #000;
+            border-color: var(--alert-yellow);
+        }
+
+        @media print {
+            body { background: #fff !important; color: #000; }
+            .container { border: 2px solid #000; background: #fff; }
+            .module { background: #eee; border: 1px solid #999; }
+            .header-left h1, .mod-title, .name { color: #000 !important; }
+            .mission-brief { background: #eee; color: #000; border-color: #000; }
+            .socials a { color: #000; border-color: #000; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+
+    <header>
+        <div class="header-left">
+            <h1>The 1% Muslim Manifesto ⚔️</h1>
+            <div class="sub-head">Tactical Guide for the Elite Believer (High Performance)</div>
+        </div>
+        <div class="header-right">
+            OPERATIVE LEVEL: <span style="color:var(--alert-yellow)">ELITE</span><br>
+            CLEARANCE: <span style="color:var(--alert-yellow)">TOP SECRET</span>
+        </div>
+    </header>
+
+    <div class="mission-brief">
+        <strong>MISSION OBJECTIVE:</strong> একজন মুমিন দুর্বল হতে পারে না। "শক্তিশালী মুমিন আল্লাহর কাছে অধিক প্রিয়।" (সহীহ মুসলিম)। এই প্রোটোকলটি তাদের জন্য যারা দুনিয়া শাসন করতে চায় আখেরাতকে টার্গেট করে।
+    </div>
+
+    <div class="tactical-grid">
+        
+        <div class="module">
+            <div class="mod-header">
+                <div class="mod-icon">01</div>
+                <div class="mod-title">Intellectual<br>Dominance</div>
+            </div>
+            <div class="mod-content">
+                শুধু ভোক্তা (Consumer) হবেন না, <span class="highlight">উৎস (Source)</span> হোন।
+                <ul class="protocol-list">
+                    <li><strong>Polymath Mindset:</strong> একই সাথে 'Coding' এবং 'Fiqh' এর দক্ষতা অর্জন করুন।</li>
+                    <li><strong>Deep Work:</strong> প্রতিদিন ৪ ঘণ্টা 'Distraction Free' কাজ। ফোন অন্য রুমে থাকবে।</li>
+                    <li><strong>Read to Lead:</strong> মাসে অন্তত ২টি নন-ফিকশন বই শেষ করুন।</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="mod-header">
+                <div class="mod-icon">02</div>
+                <div class="mod-title">Physical<br>Fortitude</div>
+            </div>
+            <div class="mod-content">
+                আপনার শরীর হলো আমানত এবং যুদ্ধের বাহন।
+                <ul class="protocol-list">
+                    <li><strong>Sunnah Sport:</strong> সাঁতার, ঘোড়াদৌড় (বা দৌড়ানো) এবং তীরন্দাজি (বা ফোকাস ট্রেনিং)।</li>
+                    <li><strong>Fuel Strategy:</strong> পেট পূর্ণ করে খাবেন না (১/৩ খাবার, ১/৩ পানি, ১/৩ বাতাস)।</li>
+                    <li><strong>Morning Grit:</strong> ফজরের পর না ঘুমিয়ে শরীরচর্চা বা কাজে লেগে পড়া।</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="mod-header">
+                <div class="mod-icon">03</div>
+                <div class="mod-title">Financial<br>Warfare</div>
+            </div>
+            <div class="mod-content">
+                অর্থ উম্মাহর জন্য 'বারুদ' (Ammo)। হালাল উপায়ে ধনী হওয়া ফরজ (যদি নিয়ত ঠিক থাকে)।
+                <ul class="protocol-list">
+                    <li><strong>Asset vs Liability:</strong> টাকা খরচ করবেন না, ইনভেস্ট করুন (Sadaqah + Business)।</li>
+                    <li><strong>Financial Freedom:</strong> এমন সিস্টেম তৈরি করুন যাতে আপনি ইবাদতের জন্য সময় বের করতে পারেন।</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module">
+            <div class="mod-header">
+                <div class="mod-icon">04</div>
+                <div class="mod-title">Strategic<br>Solitude</div>
+            </div>
+            <div class="mod-content">
+                ভিড় থেকে বিচ্ছিন্ন হয়ে নিজেকে তৈরি করা (Cave Mode)।
+                <ul class="protocol-list">
+                    <li><strong>The Night Ops:</strong> তাহাজ্জুদ হলো আপনার সিক্রেট ওয়েপন।</li>
+                    <li><strong>Silence:</strong> অপ্রয়োজনীয় কথা বলা এনার্জি লিক করে। মৌনতা হলো জ্ঞানীদের ভাষা।</li>
+                    <li><strong>Uzlah:</strong> সপ্তাহে একদিন সোশ্যাল মিডিয়া এবং মানুষ থেকে সম্পূর্ণ বিচ্ছিন্ন থাকা।</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="author-box">
+            <span class="name">ইহতিশামুল হক নাঈম</span>
+            <span class="title">AI Engineer & Islamic Scholar</span>
+        </div>
+        <div class="socials">
+            <a href="https://www.facebook.com/naeemazhar2" target="_blank">FACEBOOK</a>
+            <a href="https://www.youtube.com/@IHTISHAMUL" target="_blank">YOUTUBE</a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>
